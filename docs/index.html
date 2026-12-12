@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>坐标系与地理工具速查手册</title>
+<meta name="description" content="WGS84、GCJ-02、BD-09 三大坐标系对照表、常见换算公式速查与在线地理工具索引。">
+<style>
+  :root { --c:#2563eb; --bg:#f8fafc; --fg:#1e293b; --mut:#64748b; --bd:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; }
+  .wrap { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+  header { border-bottom:1px solid var(--bd); padding-bottom:20px; margin-bottom:28px; }
+  h1 { font-size:26px; margin:0 0 8px; }
+  header p { color:var(--mut); margin:0; font-size:14px; }
+  h2 { font-size:19px; margin:34px 0 12px; padding-left:10px; border-left:3px solid var(--c); }
+  table { width:100%; border-collapse:collapse; background:#fff; font-size:14px; margin:12px 0; border-radius:8px; overflow:hidden; }
+  th,td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--bd); }
+  th { background:#f1f5f9; font-weight:600; }
+  tr:last-child td { border-bottom:none; }
+  code { background:#f1f5f9; padding:2px 6px; border-radius:4px; font-family:Consolas,Monaco,monospace; font-size:12px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px; border-radius:8px; overflow:auto; font-size:13px; }
+  a { color:var(--c); }
+  .note { background:#eff6ff; border:1px solid #bfdbfe; padding:12px 16px; border-radius:8px; font-size:14px; margin:14px 0; }
+  footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--bd); color:var(--mut); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>坐标系与地理工具速查手册</h1>
+  <p>WGS84 / GCJ-02 / BD-09 对照 · 常见换算公式 · 在线工具索引</p>
+</header>
+
+<h2>三大坐标系对照</h2>
+<table>
+  <tr><th>坐标系</th><th>别名</th><th>常见使用方</th><th>说明</th></tr>
+  <tr><td><b>WGS84</b></td><td>GPS 坐标</td><td>GPS、Google Maps（境外）、OSM</td><td>全球通用，GPS 原始坐标</td></tr>
+  <tr><td><b>GCJ-02</b></td><td>火星坐标</td><td>高德、腾讯、Google Maps（中国区）</td><td>与 WGS84 非线性偏移</td></tr>
+  <tr><td><b>BD-09</b></td><td>百度坐标</td><td>百度地图系</td><td>在 GCJ-02 基础上再偏移</td></tr>
+</table>
+<div class="note">三者数值不同是正常的，不能画等号。跨系统使用前必须转换，否则点位会偏移几百米。</div>
+
+<h2>换算方向速记</h2>
+<pre>WGS84 ──gcj02偏移──&gt; GCJ-02 ──bd09偏移──&gt; BD-09
+WGS84 &lt;──gcj02逆变换── GCJ-02 &lt;──bd09逆变换── BD-09</pre>
+
+<h2>常用公式</h2>
+<table>
+  <tr><th>场景</th><th>公式</th></tr>
+  <tr><td>度分秒 → 十进制</td><td><code>度 + 分/60 + 秒/3600</code></td></tr>
+  <tr><td>两点直线距离</td><td><code>d = 2R·asin(√a)</code>，Haversine，R≈6371008.8m</td></tr>
+  <tr><td>3° 带带号</td><td><code>N = round(L/3)</code></td></tr>
+  <tr><td>UTM 带号</td><td><code>N = floor((L+180)/6)+1</code></td></tr>
+  <tr><td>瓦片 x 坐标</td><td><code>floor((lon+180)/360 × 2^zoom)</code></td></tr>
+</table>
+
+<h2>在线工具</h2>
+<p>以下为第三方在线工具入口（由 <a href="https://gmap.net/">GMap 工具箱</a> 提供），本页仅作索引：</p>
+<table>
+  <tr><th>用途</th><th>工具</th></tr>
+  <tr><td>坐标系互转</td><td><a href="https://gmap.net/marker/geo-tools/coord-convert">坐标转换</a></td></tr>
+  <tr><td>输入坐标定位</td><td><a href="https://gmap.net/marker/geo-tools/coord-lookup">经纬度查询定位</a></td></tr>
+  <tr><td>距离与方位角</td><td><a href="https://gmap.net/marker/geo-tools/azimuth">方位角与距离</a></td></tr>
+  <tr><td>点位高程</td><td><a href="https://gmap.net/marker/geo-tools/elevation">海拔查询</a></td></tr>
+  <tr><td>批量转换</td><td><a href="https://gmap.net/marker/geo-tools/coord-batch">坐标批量转换</a></td></tr>
+  <tr><td>格式互转</td><td><a href="https://gmap.net/marker/gis/geo-convert">地理数据格式互转</a></td></tr>
+</table>
+
+<footer>
+  内容整理自公开标准，采用 CC BY-NC-SA 4.0。GMap 工具箱为第三方服务，与本页无商业关联。<br>
+  完整版见 <a href="https://github.com/gmapnet/gmap-net">GitHub 仓库</a>。
+</footer>
+</div>
+</body>
+</html>
